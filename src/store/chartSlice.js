@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// Типи графіка, між якими можна перемикатися.
+// Типи графіка, між якими можна перемикатися (кнопки в ChartTypeSwitcher).
 export const CHART_TYPES = [
   { value: 'bar', label: 'Стовпчики' },
   { value: 'line', label: 'Лінія' },
@@ -13,8 +13,9 @@ const chartSlice = createSlice({
   name: 'chart',
   initialState: { type: 'bar' },
   reducers: {
+    // dispatch(setChartType('line')) - новий об'єкт стану з іншим type.
     setChartType(state, action) {
-      state.type = action.payload;
+      return { ...state, type: action.payload };
     },
   },
 });

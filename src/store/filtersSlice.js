@@ -1,17 +1,19 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { DEFAULT_FILTERS } from '../utils/filters.js';
 
-// Фільтри головної сторінки: пошук, регіон, рівень доходу, кількість країн.
+// Фільтри головної сторінки: { search, region, incomeLevel, limit }.
+// createSlice створює reducer і action creators (setFilter, resetFilters) одним викликом.
 const filtersSlice = createSlice({
   name: 'filters',
   initialState: DEFAULT_FILTERS,
   reducers: {
     // dispatch(setFilter({ name: 'region', value: 'ECS' }))
-    // Immer дозволяє писати "присвоєння", але насправді створює новий об'єкт стану.
+    // Старий об'єкт не змінюємо: копіюємо його і замінюємо одне поле.
     setFilter(state, action) {
-      state[action.payload.name] = action.payload.value;
+      const { name, value } = action.payload;
+      return { ...state, [name]: value };
     },
-    // Повертаємо початкові значення - це теж новий стан, старий не змінюється.
+    // dispatch(resetFilters()) - повертаємо початкові значення.
     resetFilters() {
       return DEFAULT_FILTERS;
     },

@@ -5,6 +5,7 @@ import { selectIsFavorite } from '../store/selectors.js';
 // Зірочка «обране» для однієї країни. Сама знає, чи країна в обраному (селектор),
 // і сама змінює це через dispatch. Батько передає тільки code і name.
 export default function FavoriteButton({ code, name }) {
+  // Селектор з параметром code, тому передаємо стрілочну функцію.
   const isFavorite = useSelector((state) => selectIsFavorite(state, code));
   const dispatch = useDispatch();
 

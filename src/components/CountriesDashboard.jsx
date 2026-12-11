@@ -6,7 +6,9 @@ import { sortRows } from '../utils/countries.js';
 import { limitRows } from '../utils/filters.js';
 import { CHART_COUNTRY_LIMIT, COUNTRY_CHART_INDICATORS } from '../utils/indicators.js';
 
-// Локальний стан інтерфейсу (сортування). Дані й ліміт приходять пропсами.
+// Дані й ліміт приходять пропсами від CountriesContainer.
+// Сортування - локальний useState: воно потрібне лише цій таблиці й не є глобальним станом
+// (у ТЗ глобальні - фільтри, обране, тема), тому в store його не переносимо.
 export default function CountriesDashboard({ countries, limit }) {
   const [sortKey, setSortKey] = useState('gdp');
   const [direction, setDirection] = useState('desc');

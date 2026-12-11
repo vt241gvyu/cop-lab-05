@@ -12,6 +12,7 @@ import { INDICATORS } from '../utils/indicators.js';
 
 // Сторінка деталей /country/:code.
 // Код країни береться з адреси (useParams), тому сторінку можна відкрити прямим посиланням.
+// Той самий ChartWidget, що й на дашборді, тут показує динаміку показника за роками (варіант 11).
 export default function CountryPage() {
   const { code } = useParams();
   const { data, loading, error } = useFetch(fetchCountryDetails, { code });
@@ -33,7 +34,7 @@ export default function CountryPage() {
       <ChartWidget
         title="Динаміка показника"
         subtitle="2010-2024, дані World Bank"
-        data={[...data.years].reverse()}
+        data={[...data.years].reverse()} // API дає роки від нових до старих, а на графіку 2010 має бути зліва
         xKey="year"
         indicators={INDICATORS}
       />

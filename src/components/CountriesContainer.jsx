@@ -9,9 +9,14 @@ import EmptyView from './EmptyView.jsx';
 import ErrorView from './ErrorView.jsx';
 import LoadingView from './LoadingView.jsx';
 
-// Container: фільтри зі store (селектор) -> затримка -> завантаження -> таблиця й KPI.
+// Container: фільтри зі store (селектор) -> затримка -> завантаження -> KPI, графік і таблиця.
+// Тому графік і таблиця реагують на фільтри: при зміні фільтра в store цей компонент
+// перерендериться і передасть нові країни вниз.
 export default function CountriesContainer() {
   const filters = useSelector(selectFilters);
+  // Затримка 400 мс, щоб не робити запит на кожну букву пошуку.
+  // Це не друга копія фільтрів для редагування: змінюються вони тільки в store,
+  // а debouncedFilters лише "відстають" від них на 400 мс.
   const debouncedFilters = useDebounce(filters, 400);
 
   // Регіон і рівень доходу фільтрує API, тому вони йдуть у параметри запиту.

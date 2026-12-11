@@ -19,6 +19,7 @@ export default function ChartWidget({ title, subtitle, data, xKey, indicators })
 
   const series = indicators.find((indicator) => indicator.key === indicatorKey);
   const options = indicators.map((indicator) => ({ value: indicator.key, label: indicator.label }));
+  // Буває, що World Bank не має жодного значення показника (напр. безробіття малих країн).
   const hasValues = data.some((row) => row[indicatorKey] !== null);
 
   return (
